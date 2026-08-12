@@ -563,7 +563,7 @@ screen preferences tag menu:
 
 
                 text translation_new["Font"] style "settings_header" xalign 0.5
-                grid 2 1 xfill True:
+                grid 3 1 xfill True:
                     hbox xalign 0.5:
                         if persistent.font_size == "small":
                             add get_image("gui/settings/leaf.png") ypos 0.12
@@ -577,6 +577,13 @@ screen preferences tag menu:
                         else:
                             null width 22
                         pass # <<<COULD NOT DECOMPILE: Unknown SL2 displayable: (<class 'renpy.ui._textbutton'>, u'button')>>>
+
+                    hbox xalign 0.5:
+                        if persistent.font_size == "giant":
+                            add get_image("gui/settings/leaf.png") ypos 0.12
+                        else:
+                            null width 22
+                        textbutton "Huge font" style "log_button" text_style "settings_text" action SetField(persistent, "font_size", "giant")
 
                 pass # <<<COULD NOT DECOMPILE: Unknown SL2 displayable: (<class 'renpy.ui._textbutton'>, u'button')>>>
 
@@ -899,7 +906,27 @@ screen say:
 
         $ timeofday = persistent.timeofday
 
-        if persistent.font_size == "large":
+        if persistent.font_size == "giant":
+
+            imagebutton auto get_image("gui/dialogue_box/"+timeofday+"/backward_%s.png") xpos 38 ypos 924 action ShowMenu("text_history")
+
+            add get_image("gui/dialogue_box/"+timeofday+"/dialogue_box_large.png") xpos 174 ypos 866
+
+            imagebutton auto get_image("gui/dialogue_box/"+timeofday+"/hide_%s.png") xpos 1508 ypos 883 action HideInterface()
+            imagebutton auto get_image("gui/dialogue_box/"+timeofday+"/save_%s.png") xpos 1567 ypos 883 action ShowMenu('save')
+            imagebutton auto get_image("gui/dialogue_box/"+timeofday+"/menu_%s.png") xpos 1625 ypos 883 action ShowMenu('game_menu_selector')
+            imagebutton auto get_image("gui/dialogue_box/"+timeofday+"/load_%s.png") xpos 1682 ypos 883 action ShowMenu('load')
+
+            if not config.skipping:
+                imagebutton auto get_image("gui/dialogue_box/"+timeofday+"/forward_%s.png") xpos 1768 ypos 924 action Skip()
+            else:
+                imagebutton auto get_image("gui/dialogue_box/"+timeofday+"/fast_forward_%s.png") xpos 1768 ypos 924 action Skip()
+
+            text what id "what" xpos 194 ypos 914 xmaximum 1541 size 42 line_spacing 1
+            if who:
+                text who id "who" xpos 194 ypos 877 size 42 line_spacing 1
+
+        elif persistent.font_size == "large":
 
             imagebutton auto get_image("gui/dialogue_box/"+timeofday+"/backward_%s.png") xpos 38 ypos 924 action ShowMenu("text_history")
 
@@ -951,7 +978,11 @@ screen nvl:
                 id window_id
                 has hbox:
                     spacing 10
-                if persistent.font_size == "large":
+                if persistent.font_size == "giant":
+                    if who is not None:
+                        text who id who_id size 42
+                    text what id what_id size 42
+                elif persistent.font_size == "large":
                     if who is not None:
                         text who id who_id size 35
                     text what id what_id size 35

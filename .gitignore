@@ -1,0 +1,14 @@
+# Ren'Py generated files
+game/**/*.rpyc
+game/cache/
+game/saves/
+log.txt
+errors.txt
+traceback.txt
+config.log
+
+playground/
+game/mods
+game/fonts
+game/video
+android-dist/
